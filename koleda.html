@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Весела Коледа!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(to bottom, #0b1020, #1b2340);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Снежинки */
+        .snowflake {
+            position: fixed;
+            top: -10vh;
+            color: #fff;
+            font-size: 18px;
+            opacity: 0.8;
+            pointer-events: none;
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+
+        /* Карта/картичка */
+        .card {
+            position: relative;
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 24px;
+            padding: 24px 18px 26px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+        }
+
+        .card::before {
+            content: "🎄";
+            position: absolute;
+            top: -26px;
+            left: 16px;
+            font-size: 32px;
+        }
+
+        .card::after {
+            content: "🎅";
+            position: absolute;
+            top: -26px;
+            right: 16px;
+            font-size: 32px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 1.8rem;
+        }
+
+        .subtitle {
+            margin: 0 0 16px;
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        .santa-line {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .reindeer-line {
+            font-size: 1.1rem;
+            margin-bottom: 18px;
+        }
+
+        .input-label {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            opacity: 0.9;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        input[type="text"]:focus {
+            border-color: #ffcc66;
+            box-shadow: 0 0 0 1px rgba(255, 204, 102, 0.4);
+        }
+
+        button {
+            margin-top: 14px;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 999px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(90deg, #ff5555, #ffcc66);
+            color: #2b1a1a;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+        }
+
+        button:active {
+            transform: scale(0.98);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        #greeting {
+            margin-top: 18px;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .footer-note {
+            margin-top: 14px;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        @media (min-height: 700px) {
+            .card {
+                padding: 28px 22px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- малко снежинки 🙂 -->
+    <span class="snowflake" style="left: 5%; animation-duration: 9s; animation-delay: 0s;">❄</span>
+    <span class="snowflake" style="left: 20%; animation-duration: 11s; animation-delay: 1s;">❄</span>
+    <span class="snowflake" style="left: 35%; animation-duration: 10s; animation-delay: 2s;">✻</span>
+    <span class="snowflake" style="left: 50%; animation-duration: 13s; animation-delay: 0.5s;">❄</span>
+    <span class="snowflake" style="left: 65%; animation-duration: 9.5s; animation-delay: 1.5s;">✼</span>
+    <span class="snowflake" style="left: 80%; animation-duration: 12s; animation-delay: 0.8s;">❄</span>
+    <span class="snowflake" style="left: 92%; animation-duration: 10.5s; animation-delay: 2.5s;">✻</span>
+
+    <div class="card">
+        <h1>Весела Коледа!</h1>
+        <p class="subtitle">и Честито Рождество Христово 🎁</p>
+
+        <p class="santa-line">🎅 Дядо Коледа и еленчетата минаха оттук…</p>
+        <p class="reindeer-line">🦌 Оставили са лично пожелание, само трябва да си напишеш името.</p>
+
+        <p class="input-label">Как се казваш?</p>
+        <input id="nameInput" type="text" placeholder="Въведи име (може и прякор)">
+        <button onclick="greet()">Покажи моето пожелание ✨</button>
+
+        <p id="greeting"></p>
+
+        <p class="footer-note">
+            Ако не напишеш име, ще си останеш просто „приятелю“ – но пак те черпим с настроение. 🎄
+        </p>
+    </div>
+
+    <script>
+        function greet() {
+            const input = document.getElementById("nameInput");
+            const name = input.value.trim() || "приятелю";
+
+            const greeting = document.getElementById("greeting");
+            greeting.innerHTML =
+                "Весели празници, " + name + "!<br>" +
+                "Пожелавам ти здраве, късмет и много спокойни, топли моменти " +
+                "с хората, които обичаш. 🎄✨";
+        }
+    </script>
+</body>
+</html>
